@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff5ee">
+  <title>FOODFLOW | Smart Food Ordering</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<header class="navbar">
+  <a class="logo" href="#home"><span>🍔</span> FOOD<span>FLOW</span></a>
+  <nav>
+    <a href="#home">Home</a><a href="#menu">Menu</a><a href="#tracking">Track Order</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="cart-button" onclick="toggleCart()">🛒 Cart <span id="cart-count">0</span></button>
+    <button class="admin-button" onclick="openAdmin()">Admin ↗</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="tag">✨ FRESH FOOD • FAST DELIVERY</div>
+    <h1>Delicious Food.<br><span>Delivered With Love.</span></h1>
+    <p>Discover delicious meals, order your favourites and enjoy a smooth food ordering experience.</p>
+    <div class="hero-buttons"><a href="#menu" class="primary-button">Explore Menu →</a><a href="#tracking" class="secondary-button">Track Order</a></div>
+    <div class="hero-stats"><div><h3>20+</h3><p>Food Choices</p></div><div><h3>100%</h3><p>Fresh Food</p></div><div><h3>Fast</h3><p>Order Service</p></div></div>
+  </div>
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900" alt="Delicious burger">
+    <div class="floating-card">⭐ 4.9/5<small>Customer Favourite</small></div>
+  </div>
+</section>
+
+<section class="categories">
+  <div class="section-heading"><div><span class="eyebrow">EXPLORE</span><h2>What are you craving?</h2></div></div>
+  <div class="category-list">
+    <button class="category active" onclick="filterFood('All',this)">🍽️ All</button>
+    <button class="category" onclick="filterFood('Pizza',this)">🍕 Pizza</button>
+    <button class="category" onclick="filterFood('Burger',this)">🍔 Burgers</button>
+    <button class="category" onclick="filterFood('Indian',this)">🍛 Indian</button>
+    <button class="category" onclick="filterFood('Dessert',this)">🍰 Desserts</button>
+    <button class="category" onclick="filterFood('Drinks',this)">🥤 Drinks</button>
+  </div>
+</section>
+
+<section class="menu-section" id="menu">
+  <div class="section-heading menu-heading">
+    <div><span class="eyebrow">OUR MENU</span><h2>Explore Delicious Food</h2><p>Handpicked favourites, freshly prepared for you.</p></div>
+    <input type="search" id="food-search" placeholder="🔍 Search food..." oninput="searchFood()">
+  </div>
+  <div class="food-grid" id="food-container"></div>
+</section>
+
+<section class="tracking-section" id="tracking">
+  <span class="eyebrow">ORDER MANAGEMENT</span><h2>Track Your Order</h2>
+  <p>Enter your Order ID to check your order status.</p>
+  <div class="tracking-box"><input type="text" id="tracking-id" placeholder="Enter Order ID"><button onclick="trackOrder()">Track Order →</button></div>
+  <div id="tracking-result" aria-live="polite"></div>
+</section>
+</main>
+
+<div class="cart-overlay" id="cart-overlay" onclick="if(event.target===this)toggleCart()">
+  <aside class="cart-panel">
+    <div class="cart-header"><h2>Your Cart 🛒</h2><button onclick="toggleCart()" aria-label="Close cart">✕</button></div>
+    <div id="cart-items"><p>Your cart is empty.</p></div>
+    <div class="cart-footer"><h3>Total: ₹<span id="cart-total">0</span></h3><button onclick="placeOrder()" class="checkout-button">Place Order →</button></div>
+  </aside>
+</div>
+
+<section class="admin-section" id="admin-section">
+  <div class="admin-heading"><div><span class="eyebrow">MANAGEMENT SYSTEM</span><h2>Restaurant Dashboard</h2></div><button onclick="closeAdmin()">✕ Close</button></div>
+  <div class="admin-stats">
+    <div class="stat-card"><span>📦</span><p>Total Orders</p><h2 id="total-orders">0</h2></div>
+    <div class="stat-card"><span>⏳</span><p>Pending Orders</p><h2 id="pending-orders">0</h2></div>
+    <div class="stat-card"><span>👨‍🍳</span><p>Preparing</p><h2 id="preparing-orders">0</h2></div>
+    <div class="stat-card"><span>💰</span><p>Revenue</p><h2>₹<span id="revenue">0</span></h2></div>
+  </div>
+  <div class="admin-orders">
+    <h3>Order Management</h3>
+    <div class="admin-search"><input type="text" id="admin-search" placeholder="Search Order ID..."><button onclick="adminSearchOrder()">Search</button><button class="light-button" onclick="displayOrders()">Show All</button></div>
+    <div id="admin-order-list"></div>
+    <button class="process-button" onclick="processNextOrder()">⚡ Process Next Order</button>
+  </div>
+  <div class="queue-visual"><h3>Live Order Queue</h3><p>First In, First Out (FIFO)</p><div id="queue-display"></div></div>
+  <div class="linked-list-visual"><h3>Linked List Visualization</h3><p>Order records connected through nodes.</p><div id="linked-list-display"></div></div>
+</section>
+
+<footer><div class="logo">🍔 FOOD<span>FLOW</span></div><p>Smart Online Food Ordering System</p><p class="footer-small">Built using Queue and Linked List | ISE Mini Project</p></footer>
+<div id="notification" role="status" aria-live="polite"></div>
+</body>
+</html>
